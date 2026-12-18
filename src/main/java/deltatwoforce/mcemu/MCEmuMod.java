@@ -27,8 +27,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import org.apache.logging.log4j.LogManager;
@@ -54,9 +54,9 @@ public class MCEmuMod implements ModInitializer {
 
 	// LESSON: w/o #noOcclusion() makes block super dark
 	public static final ConsoleBlock consoleBlock = new ConsoleBlock(BlockBehaviour.Properties.of()
-			.setId(blockKey("console")).mapColor(MapColor.METAL).sound(SoundType.METAL).noOcclusion());
+			.setId(blockKey("console")).mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).noOcclusion());
 	public static final TelevisionBlock televisionBlock = new TelevisionBlock(BlockBehaviour.Properties.of()
-			.setId(blockKey("television")).mapColor(MapColor.WOOD).sound(SoundType.WOOD).noOcclusion());
+			.setId(blockKey("television")).mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD).noOcclusion());
 
 	public static final BlockItem consoleItem = new BlockItem(consoleBlock,
 			new Item.Properties().setId(itemKey("console")).useBlockDescriptionPrefix());

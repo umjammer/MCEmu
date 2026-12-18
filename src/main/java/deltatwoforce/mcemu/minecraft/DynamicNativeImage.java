@@ -5,8 +5,10 @@ import java.awt.image.ColorModel;
 import java.awt.image.WritableRaster;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 
 import static deltatwoforce.mcemu.MCEmuMod.id;
@@ -27,7 +29,7 @@ public class DynamicNativeImage {
     private final WritableRaster raster;
 
     private final NativeImage ni;
-    private final DynamicTexture texture;
+    private final TextureResources texture;
 
     private final Identifier identifier;
 
@@ -38,8 +40,8 @@ public class DynamicNativeImage {
         raster = image.getRaster();
         ni = new NativeImage(NativeImage.Format.RGBA, w, h, true);
         identifier = id("dynamic/offscreen");
-        texture = new DynamicTexture(identifier::toString, ni);
-        Minecraft.getInstance().getTextureManager().register(identifier, texture);
+        texture = TextureResources.from2dImage(identifier::toString, ni);
+        Minecraft.getInstance().getTextureManager().registerProvider(identifier, new ExternalTextureProvider(texture));
         logger.info("DynamicNativeImage::<init>: " + identifier);
     }
 
@@ -66,7 +68,7 @@ public class DynamicNativeImage {
             }
         }
 
-        this.texture.upload();
+        ni.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), texture.texture());
         return identifier;
     }
 }

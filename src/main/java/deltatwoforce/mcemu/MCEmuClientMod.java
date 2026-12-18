@@ -9,8 +9,11 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.WritableRegistry;
 
 
 @Environment(EnvType.CLIENT)
@@ -54,7 +57,9 @@ public class MCEmuClientMod implements ClientModInitializer {
             }
         }
 
-        BlockEntityRendererRegistry.register(MCEmuMod.televisionEntityType, TelevisionEntityRenderer::new);
+        BlockEntityRenderers.register(
+                (WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                MCEmuMod.televisionEntityType, TelevisionEntityRenderer::new);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             for (int i = 0; i < 2; i++)

@@ -18,7 +18,9 @@ public class MCEmu {
     private Nes nes;
     private EmuRenderer renderer;
 
-    private final ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
+    // LESSON: must be a daemon, or a running game keeps the jvm alive on quit and minecraft's shutdown watchdog crashes
+    private final ScheduledExecutorService executorService =
+            Executors.newSingleThreadScheduledExecutor(Thread.ofPlatform().name("mcemu").daemon().factory());
     private ScheduledFuture<?> f;
 
     public MCEmu() {

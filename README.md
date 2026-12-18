@@ -1,5 +1,5 @@
 [![Fabric](https://img.shields.io/badge/Mod_Loader-Fabric-blue)](https://fabricmc.net/)
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-green)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4-green)](https://www.minecraft.net/)
 ![Java](https://img.shields.io/badge/Java-25-b07219)
 
 # MCEmu
@@ -17,7 +17,7 @@ Run emulators in Minecraft!
 
 ## Requirements
 
- * minecraft 26.3
+ * minecraft 26.4
  * fabricmc
  * romz
 ```shell

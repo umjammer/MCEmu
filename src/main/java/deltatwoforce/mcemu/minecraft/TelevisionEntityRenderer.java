@@ -24,10 +24,14 @@ public class TelevisionEntityRenderer implements BlockEntityRenderer<TelevisionE
         Direction facing = Direction.NORTH;
     }
 
-    private final DynamicNativeImage dni;
+    // LESSON: renderers are recreated on every resource reload and the texture manager does not
+    // close external textures, so share one or gpu textures leak
+    private static DynamicNativeImage dni;
 
     public TelevisionEntityRenderer(BlockEntityRendererProvider.Context ctx) {
-        dni = new DynamicNativeImage(model.getImage());
+        if (dni == null) {
+            dni = new DynamicNativeImage(model.getImage());
+        }
     }
 
     @Override
